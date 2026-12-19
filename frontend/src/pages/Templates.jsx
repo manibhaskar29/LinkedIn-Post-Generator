@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { apiRequest } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import Navbar from "../components/Navbar";
@@ -14,11 +14,7 @@ export default function Templates() {
     const [error, setError] = useState("");
     const [showCreateModal, setShowCreateModal] = useState(false);
 
-    useEffect(() => {
-        fetchTemplates();
-    }, [token]);
-
-    async function fetchTemplates() {
+    const fetchTemplates = useCallback(async () => {
         setLoading(true);
         try {
             const data = await apiRequest("/templates", "GET", null, token);
@@ -28,7 +24,11 @@ export default function Templates() {
         } finally {
             setLoading(false);
         }
-    }
+    }, [token]);
+
+    useEffect(() => {
+        fetchTemplates();
+    }, [fetchTemplates]);
 
     const handleDelete = async (templateId) => {
         try {
@@ -55,7 +55,7 @@ export default function Templates() {
         try {
             await navigator.clipboard.writeText(content);
             toast.success("Content copied to clipboard!");
-        } catch (err) {
+        } catch {
             toast.error("Failed to copy content");
         }
     };

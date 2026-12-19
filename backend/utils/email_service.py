@@ -14,17 +14,31 @@ SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
 FROM_EMAIL = os.getenv("FROM_EMAIL")
 
 
-def send_otp_email(to_email: str, otp: str) -> bool:
-    """Send OTP via email using Gmail SMTP"""
+def _send_html_email(to_email: str, subject: str, html: str, label: str) -> bool:
+    """Send an HTML email using Gmail SMTP"""
     try:
-        # Create message
         message = MIMEMultipart("alternative")
-        message["Subject"] = "Your LinkedIn Post Generator OTP"
+        message["Subject"] = subject
         message["From"] = FROM_EMAIL
         message["To"] = to_email
+        message.attach(MIMEText(html, "html"))
 
-        # HTML email body
-        html = f"""
+        with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
+            server.starttls()
+            server.login(SMTP_USERNAME, SMTP_PASSWORD)
+            server.sendmail(FROM_EMAIL, to_email, message.as_string())
+
+        print(f"{label} sent successfully to {to_email}")
+        return True
+
+    except Exception as e:
+        print(f"Failed to send {label}: {str(e)}")
+        return False
+
+
+def send_otp_email(to_email: str, otp: str) -> bool:
+    """Send registration OTP via email using Gmail SMTP"""
+    html = f"""
         <html>
             <body style="font-family: Arial, sans-serif; padding: 20px; background-color: #f5f5f5;">
                 <div style="max-width: 600px; margin: 0 auto; background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
@@ -50,21 +64,42 @@ def send_otp_email(to_email: str, otp: str) -> bool:
                 </div>
             </body>
         </html>
-        """
+    """
+    return _send_html_email(to_email, "Your LinkedIn Post Generator OTP", html, "OTP")
 
-        # Attach HTML to message
-        part = MIMEText(html, "html")
-        message.attach(part)
 
-        # Send email
-        with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
-            server.starttls()  # Secure connection
-            server.login(SMTP_USERNAME, SMTP_PASSWORD)
-            server.sendmail(FROM_EMAIL, to_email, message.as_string())
-
-        print(f"✅ OTP sent successfully to {to_email}")
-        return True
-
-    except Exception as e:
-        print(f"❌ Failed to send otp: {str(e)}")
-        return False
+def send_password_reset_otp_email(to_email: str, otp: str) -> bool:
+    """Send password reset OTP via email using Gmail SMTP"""
+    html = f"""
+        <html>
+            <body style="font-family: Arial, sans-serif; padding: 20px; background-color: #f5f5f5;">
+                <div style="max-width: 600px; margin: 0 auto; background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <h2 style="color: #0077b5; margin-bottom: 20px;">LinkedIn Post Generator</h2>
+                    <p style="font-size: 16px; color: #333; margin-bottom: 20px;">
+                        We received a request to reset your password. Use the code below to set a new password:
+                    </p>
+                    <div style="background-color: #f0f0f0; padding: 20px; border-radius: 5px; text-align: center; margin-bottom: 20px;">
+                        <h1 style="color: #0077b5; font-size: 36px; letter-spacing: 5px; margin: 0;">
+                            {otp}
+                        </h1>
+                    </div>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 10px;">
+                        This code will expire in <strong>5 minutes</strong>.
+                    </p>
+                    <p style="font-size: 14px; color: #666;">
+                        If you didn't request a password reset, you can safely ignore this email.
+                    </p>
+                    <hr style="border: none; border-top: 1px solid #ddd; margin: 20px 0;">
+                    <p style="font-size: 12px; color: #999; text-align: center;">
+                        © 2026 LinkedIn Post Generator. All rights reserved.
+                    </p>
+                </div>
+            </body>
+        </html>
+    """
+    return _send_html_email(
+        to_email,
+        "Reset Your LinkedIn Post Generator Password",
+        html,
+        "Password reset OTP",
+    )

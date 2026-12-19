@@ -8,8 +8,8 @@ load_dotenv()
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 
-JWT_SECRET = os.getenv("JWT_SECRET")
-JWT_ALGORITHM = os.getenv("JWT_ALGORITHM")
+JWT_SECRET = os.getenv("JWT_SECRET", "default-fallback-jwt-secret-key-at-least-32-chars-long")
+JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 
 def get_current_user(token: str = Depends(oauth2_scheme)):
     try:

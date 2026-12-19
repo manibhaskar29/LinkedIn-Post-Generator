@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { apiRequest } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import Navbar from "../components/Navbar";
@@ -14,11 +14,7 @@ export default function Analytics() {
     const [analytics, setAnalytics] = useState(null);
     const [error, setError] = useState("");
 
-    useEffect(() => {
-        fetchAnalytics();
-    }, [token, dateRange]);
-
-    async function fetchAnalytics() {
+    const fetchAnalytics = useCallback(async () => {
         setLoading(true);
         try {
             const data = await apiRequest(
@@ -33,7 +29,11 @@ export default function Analytics() {
         } finally {
             setLoading(false);
         }
-    }
+    }, [token, dateRange]);
+
+    useEffect(() => {
+        fetchAnalytics();
+    }, [fetchAnalytics]);
 
     if (loading) {
         return (

@@ -5,6 +5,8 @@ import os
 load_dotenv()
 
 MONGODB_URI = os.getenv("MONGODB_URI")
+if not MONGODB_URI:
+    MONGODB_URI = "mongodb://localhost:27017"
 
 client = AsyncIOMotorClient(MONGODB_URI)
 

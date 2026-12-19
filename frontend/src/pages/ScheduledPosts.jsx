@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { apiRequest } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import Navbar from "../components/Navbar";
@@ -19,11 +19,7 @@ export default function ScheduledPosts() {
     const [scheduleTime, setScheduleTime] = useState("");
     const [updating, setUpdating] = useState(false);
 
-    useEffect(() => {
-        fetchPosts();
-    }, [token, filterStatus]);
-
-    async function fetchPosts() {
+    const fetchPosts = useCallback(async () => {
         setLoading(true);
         try {
             const params = new URLSearchParams();
@@ -42,7 +38,11 @@ export default function ScheduledPosts() {
         } finally {
             setLoading(false);
         }
-    }
+    }, [token, filterStatus]);
+
+    useEffect(() => {
+        fetchPosts();
+    }, [fetchPosts]);
 
     const handleDelete = async (postId) => {
         try {

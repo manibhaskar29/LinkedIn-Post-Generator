@@ -1,4 +1,4 @@
-# 🎨 LinkedIn Post Generator - Frontend
+# LinkedIn Post Generator - Frontend
 
 > Modern React application with AI-powered post generation, real-time updates, and beautiful UI
 
@@ -9,7 +9,7 @@
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Features](#features)
@@ -24,39 +24,39 @@
 
 ---
 
-## 🎯 Overview
+## Overview
 
 The frontend is a **Single Page Application (SPA)** built with **React 19** and **Vite**, offering a modern, responsive, and intuitive interface for LinkedIn post generation. It features real-time AI post generation, comprehensive content management, analytics visualization, and a beautiful glassmorphic design system.
 
 ### Key Highlights
-- ✅ **Modern UI/UX:** Clean, professional design with smooth animations
-- ✅ **AI Integration:** Real-time post generation with live preview
-- ✅ **Responsive Design:** Mobile-first approach, works on all devices
-- ✅ **Performance:** Lightning-fast with Vite build tool
-- ✅ **State Management:** React Context API for global state
-- ✅ **Protected Routes:** Client-side authentication guards
-- ✅ **Interactive Charts:** Data visualization with Recharts
-- ✅ **Toast Notifications:** User-friendly feedback with React Hot Toast
+- **Modern UI/UX:** Clean, professional design with smooth animations
+- **AI Integration:** Real-time post generation with live preview
+- **Responsive Design:** Mobile-first approach, works on all devices
+- **Performance:** Lightning-fast with Vite build tool
+- **State Management:** React Context API for global state
+- **Protected Routes:** Client-side authentication guards
+- **Interactive Charts:** Data visualization with Recharts
+- **Toast Notifications:** User-friendly feedback with React Hot Toast
 
 ---
 
-## ✨ Features
+## Features
 
-### 🎨 User Interface
+### User Interface
 - **Glassmorphic Design:** Modern, premium aesthetic with blur effects
 - **Dark Mode Ready:** Beautiful gradient backgrounds
 - **Smooth Animations:** Framer Motion for fluid transitions
 - **Icon System:** Lucide React for consistent iconography
 - **Responsive Layout:** Adapts seamlessly to all screen sizes
 
-### 🔐 Authentication
+### Authentication
 - **Login Page:** Secure email/password authentication
 - **Signup Page:** Two-step OTP verification flow
 - **Protected Routes:** Automatic redirect for unauthenticated users
 - **Persistent Sessions:** Token-based session management
 - **User Context:** Global auth state with React Context
 
-### 🚀 Core Features
+### Core Features
 
 **1. Dashboard**
 - Quick overview of user statistics
@@ -111,7 +111,7 @@ The frontend is a **Single Page Application (SPA)** built with **React 19** and 
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Version | Purpose |
 |------------|---------|---------|
@@ -129,7 +129,7 @@ The frontend is a **Single Page Application (SPA)** built with **React 19** and 
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 frontend/
@@ -190,7 +190,7 @@ frontend/
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ### Prerequisites
 - Node.js 18 or higher
@@ -216,7 +216,7 @@ cp .env.example .env
 
 ---
 
-## 🔐 Environment Variables
+## Environment Variables
 
 Create a `.env` file in the `frontend/` directory:
 
@@ -233,20 +233,20 @@ VITE_API_URL=http://localhost:8000
 
 ---
 
-## 🗺️ Pages & Routes
+## Pages & Routes
 
 | Route | Component | Description | Protected |
 |-------|-----------|-------------|-----------|
-| `/` | Home | Landing page | ❌ |
-| `/login` | Login | User login | ❌ |
-| `/signup` | Signup | User registration | ❌ |
-| `/dashboard` | Dashboard | Main dashboard | ✅ |
-| `/generate` | GeneratePost | AI post generator | ✅ |
-| `/posts` | Posts | Posts library | ✅ |
-| `/templates` | Templates | Template management | ✅ |
-| `/analytics` | Analytics | Analytics dashboard | ✅ |
-| `/scheduled` | ScheduledPosts | Scheduled posts | ✅ |
-| `/profile` | Profile | User profile | ✅ |
+| `/` | Home | Landing page | No |
+| `/login` | Login | User login | No |
+| `/signup` | Signup | User registration | No |
+| `/dashboard` | Dashboard | Main dashboard | Yes |
+| `/generate` | GeneratePost | AI post generator | Yes |
+| `/posts` | Posts | Posts library | Yes |
+| `/templates` | Templates | Template management | Yes |
+| `/analytics` | Analytics | Analytics dashboard | Yes |
+| `/scheduled` | ScheduledPosts | Scheduled posts | Yes |
+| `/profile` | Profile | User profile | Yes |
 
 ### Route Protection
 
@@ -265,7 +265,7 @@ Protected routes automatically redirect unauthenticated users to the login page:
 
 ---
 
-## 🧩 Components
+## Components
 
 ### Key Components
 
@@ -304,7 +304,7 @@ Protected routes automatically redirect unauthenticated users to the login page:
 
 ---
 
-## ▶️ Running the Application
+## Running the Application
 
 ### Development Server
 
@@ -321,7 +321,7 @@ The application will be available at http://localhost:5173
 
 ---
 
-## 🏗️ Building for Production
+## Building for Production
 
 ### Build the Application
 
@@ -346,7 +346,7 @@ npm run preview
 
 ---
 
-## 🎨 Styling
+## Styling
 
 ### Tailwind CSS
 
@@ -394,7 +394,7 @@ Located in `index.css`:
 
 ---
 
-## 🔧 API Integration
+## API Integration
 
 ### API Service Layer
 
@@ -427,7 +427,7 @@ export const generatePost = async (data, token) => {
 
 ---
 
-## 🚀 Deployment
+## Deployment
 
 ### Deploy to Vercel
 
@@ -469,7 +469,7 @@ Create `public/_redirects`:
 
 ---
 
-## 🧪 Development Tips
+## Development Tips
 
 ### ESLint Configuration
 
@@ -494,7 +494,7 @@ npm run lint
 
 ---
 
-## 📦 Dependencies
+## Dependencies
 
 See [package.json](package.json) for full list. Key dependencies:
 
@@ -514,38 +514,38 @@ See [package.json](package.json) for full list. Key dependencies:
 
 ---
 
-## 🎓 Technical Highlights
+## Technical Highlights
 
 ### Performance Optimizations
-✅ Code splitting with React.lazy()  
-✅ Lazy loading for images  
-✅ Debounced search inputs  
-✅ Memoized components with React.memo()  
-✅ Virtual scrolling for large lists  
+- Code splitting with React.lazy()
+- Lazy loading for images
+- Debounced search inputs
+- Memoized components with React.memo()
+- Virtual scrolling for large lists
 
 ### Accessibility
-✅ Semantic HTML  
-✅ ARIA attributes  
-✅ Keyboard navigation  
-✅ Focus management  
-✅ Screen reader support  
+- Semantic HTML
+- ARIA attributes
+- Keyboard navigation
+- Focus management
+- Screen reader support
 
 ### Best Practices
-✅ Component composition  
-✅ Custom hooks for reusability  
-✅ PropTypes validation  
-✅ Error boundaries  
-✅ Consistent code style  
+- Component composition
+- Custom hooks for reusability
+- PropTypes validation
+- Error boundaries
+- Consistent code style  
 
 ---
 
-## 📄 License
+## License
 
 This project is part of the LinkedIn Post Generator application.
 
 ---
 
-## 👨‍💻 Developer
+## Developer
 
 **Kenguva Manibhaskar**
 - Email: kenguva.manibhaskar@gmail.com

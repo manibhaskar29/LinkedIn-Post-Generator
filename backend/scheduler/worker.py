@@ -24,7 +24,7 @@ async def process_scheduled_posts():
             
             await database.scheduled_posts.update_one(
                 {"_id": post["_id"]},
-                {"$set": {"status": "posted"}}
+                {"$set": {"status": "published"}}
             )
         except Exception as e:
             await database.scheduled_posts.update_one(

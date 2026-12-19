@@ -1,4 +1,4 @@
-# 🔧 LinkedIn Post Generator - Backend API
+# LinkedIn Post Generator - Backend API
 
 > FastAPI-based REST API with AI integration, authentication, and background job scheduling
 
@@ -9,7 +9,7 @@
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Features](#features)
@@ -24,38 +24,38 @@
 
 ---
 
-## 🎯 Overview
+## Overview
 
 The backend is a RESTful API built with **FastAPI**, providing authentication, AI-powered post generation using **Groq's Llama 3.3 model**, post management, scheduling, analytics, and email services. It uses **MongoDB** for data persistence and employs industry-standard security practices.
 
 ### Key Capabilities
-- ✅ **AI Integration:** Groq Llama 3.3 70B for intelligent post generation
-- ✅ **Secure Authentication:** JWT tokens with bcrypt password hashing
-- ✅ **Email Verification:** OTP-based registration via SMTP
-- ✅ **Background Jobs:** APScheduler for automated post scheduling
-- ✅ **Rate Limiting:** Prevent API abuse with intelligent rate limiting
-- ✅ **Async Operations:** Non-blocking I/O with Motor (async MongoDB driver)
-- ✅ **Interactive Docs:** Auto-generated Swagger UI at `/docs`
+- **AI Integration:** Groq Llama 3.3 70B for intelligent post generation
+- **Secure Authentication:** JWT tokens with bcrypt password hashing
+- **Email Verification:** OTP-based registration via SMTP
+- **Background Jobs:** APScheduler for automated post scheduling
+- **Rate Limiting:** Prevent API abuse with intelligent rate limiting
+- **Async Operations:** Non-blocking I/O with Motor (async MongoDB driver)
+- **Interactive Docs:** Auto-generated Swagger UI at `/docs`
 
 ---
 
-## ✨ Features
+## Features
 
-### 🔐 Authentication & Security
+### Authentication & Security
 - **JWT Token Authentication:** Secure access and refresh token system
 - **Password Hashing:** Bcrypt encryption for user passwords
 - **Email OTP Verification:** Two-factor authentication for new user registration
 - **Protected Endpoints:** Middleware-based route protection
 - **CORS Configuration:** Secure cross-origin resource sharing
 
-### 🤖 AI Post Generation
+### AI Post Generation
 - **Groq API Integration:** Access to Llama 3.3 70B model
 - **Customizable Parameters:** Tone, hook style, call-to-action
 - **Prompt Engineering:** Optimized prompts for LinkedIn content
 - **Rate Limiting:** User-based rate limits to prevent abuse
 - **Error Handling:** Graceful fallback and error messages
 
-### 📝 Post Management (CRUD)
+### Post Management (CRUD)
 - **Create Posts:** Save AI-generated or manual content
 - **Read Posts:** Retrieve all posts or single post by ID
 - **Update Posts:** Edit existing post content and metadata
@@ -64,20 +64,20 @@ The backend is a RESTful API built with **FastAPI**, providing authentication, A
 - **Favorites:** Mark and organize favorite posts
 - **Engagement Tracking:** Store and retrieve engagement scores
 
-### 📅 Scheduler & Background Jobs
+### Scheduler & Background Jobs
 - **APScheduler Integration:** Background task processing
 - **Post Scheduling:** Schedule posts for future publication
 - **Retry Mechanism:** Automatic retry for failed posts
 - **Status Tracking:** Monitor scheduled, published, and failed posts
 
-### 📧 Email Service
+### Email Service
 - **SMTP Integration:** Gmail-based email sending
 - **HTML Templates:** Beautifully formatted OTP emails
 - **Rate Limiting:** Prevent email spam with cooldown periods
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Version | Purpose |
 |------------|---------|---------|
@@ -97,7 +97,7 @@ The backend is a RESTful API built with **FastAPI**, providing authentication, A
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 backend/
@@ -147,7 +147,7 @@ backend/
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ### Prerequisites
 - Python 3.11 or higher
@@ -189,7 +189,7 @@ cp .env.example .env
 
 ---
 
-## 🔐 Environment Variables
+## Environment Variables
 
 Create a `.env` file in the `backend/` directory:
 
@@ -232,61 +232,61 @@ FROM_EMAIL=your-email@gmail.com
 
 ---
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Authentication (`/auth`)
 
 | Method | Endpoint | Description | Auth Required |
 |--------|----------|-------------|---------------|
-| POST | `/auth/register/send-otp` | Send OTP to email for registration | ❌ |
-| POST | `/auth/register/verify-otp` | Verify OTP and create account | ❌ |
-| POST | `/auth/login` | User login with email/password | ❌ |
-| POST | `/auth/signup` | Legacy signup (no OTP) | ❌ |
+| POST | `/auth/register/send-otp` | Send OTP to email for registration | No |
+| POST | `/auth/register/verify-otp` | Verify OTP and create account | No |
+| POST | `/auth/login` | User login with email/password | No |
+| POST | `/auth/signup` | Legacy signup (no OTP) | No |
 
 ### AI Generation (`/ai`)
 
 | Method | Endpoint | Description | Auth Required |
 |--------|----------|-------------|---------------|
-| POST | `/ai/generate` |  Generate LinkedIn post with AI | ✅ |
-| GET | `/ai/scheduled` | Get user's scheduled posts | ✅ |
+| POST | `/ai/generate` |  Generate LinkedIn post with AI | Yes |
+| GET | `/ai/scheduled` | Get user's scheduled posts | Yes |
 
 ### Posts (`/posts`)
 
 | Method | Endpoint | Description | Auth Required |
 |--------|----------|-------------|---------------|
-| POST | `/posts/create` | Create new post | ✅ |
-| GET | `/posts/all` | Get all posts (with filters) | ✅ |
-| GET | `/posts/{post_id}` | Get single post | ✅ |
-| PUT | `/posts/{post_id}` | Update post | ✅ |
-| DELETE | `/posts/{post_id}` | Delete post | ✅ |
-| POST | `/posts/{post_id}/favorite` | Toggle favorite status | ✅ |
-| POST | `/posts/schedule` | Schedule a post | ✅ |
+| POST | `/posts/create` | Create new post | Yes |
+| GET | `/posts/all` | Get all posts (with filters) | Yes |
+| GET | `/posts/{post_id}` | Get single post | Yes |
+| PUT | `/posts/{post_id}` | Update post | Yes |
+| DELETE | `/posts/{post_id}` | Delete post | Yes |
+| POST | `/posts/{post_id}/favorite` | Toggle favorite status | Yes |
+| POST | `/posts/schedule` | Schedule a post | Yes |
 
 ### Templates (`/templates`)
 
 | Method | Endpoint | Description | Auth Required |
 |--------|----------|-------------|---------------|
-| GET | `/templates/all` | Get all templates | ✅ |
-| POST | `/templates/create` | Create template | ✅ |
-| GET | `/templates/{template_id}` | Get template by ID | ✅ |
+| GET | `/templates/all` | Get all templates | Yes |
+| POST | `/templates/create` | Create template | Yes |
+| GET | `/templates/{template_id}` | Get template by ID | Yes |
 
 ### Analytics (`/analytics`)
 
 | Method | Endpoint | Description | Auth Required |
 |--------|----------|-------------|---------------|
-| GET | `/analytics/overview` | Get analytics overview | ✅ |
-| GET | `/analytics/trends` | Get performance trends | ✅ |
+| GET | `/analytics/overview` | Get analytics overview | Yes |
+| GET | `/analytics/trends` | Get performance trends | Yes |
 
 ### User Profile (`/profile`)
 
 | Method | Endpoint | Description | Auth Required |
 |--------|----------|-------------|---------------|
-| GET | `/profile/me` | Get current user profile | ✅ |
-| PUT | `/profile/update` | Update user profile | ✅ |
+| GET | `/profile/me` | Get current user profile | Yes |
+| PUT | `/profile/update` | Update user profile | Yes |
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
 ### Collections
 
@@ -343,7 +343,7 @@ FROM_EMAIL=your-email@gmail.com
 
 ---
 
-## ▶️ Running the Application
+## Running the Application
 
 ### Development Server
 
@@ -366,7 +366,7 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ### Manual Testing with Swagger UI
 
@@ -393,7 +393,7 @@ curl http://localhost:8000/test-db
 
 ---
 
-## 🔧 Configuration
+## Configuration
 
 ### CORS Settings
 
@@ -423,7 +423,7 @@ Located in `scheduler/worker.py`:
 
 ---
 
-## 📦 Dependencies
+## Dependencies
 
 See [requirements.txt](requirements.txt) for full list. Key dependencies:
 
@@ -439,7 +439,7 @@ See [requirements.txt](requirements.txt) for full list. Key dependencies:
 
 ---
 
-## 🚀 Deployment
+## Deployment
 
 For production deployment on Render:
 
@@ -454,13 +454,13 @@ See [Deployment Guide](../deployment_env_guide.md) for detailed instructions.
 
 ---
 
-## 📝 License
+## License
 
 This project is part of the LinkedIn Post Generator application.
 
 ---
 
-## 👨‍💻 Developer
+## Developer
 
 **Kenguva Manibhaskar**
 - Email: kenguva.manibhaskar@gmail.com

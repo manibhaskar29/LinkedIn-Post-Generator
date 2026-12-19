@@ -1,10 +1,10 @@
-# 🚀 LinkedIn Post Generator
+# LinkedIn Post Generator
 
-## 🎯 Project Overview
+## Project Overview
 
 The **LinkedIn Post Generator** is a modern, full-stack SaaS application designed to streamline content creation for LinkedIn professionals. Built with cutting-edge technologies and powered by Groq's Llama 3.3 AI model, this application offers intelligent post generation, comprehensive content management, performance analytics, and scheduling capabilities.
 
-### 💼 Business Value
+### Business Value
 - **Saves Time:** Generate professional LinkedIn posts in seconds instead of hours
 - **Increases Engagement:** AI-optimized content tailored to your audience
 - **Boosts Productivity:** Manage all your LinkedIn content in one centralized platform
@@ -12,9 +12,9 @@ The **LinkedIn Post Generator** is a modern, full-stack SaaS application designe
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-### 🤖 AI-Powered Post Generation
+### AI-Powered Post Generation
 - **Groq Llama 3.3 Integration:** Leverage state-of-the-art large language model for high-quality content
 - **Customizable Parameters:**
   - **Tone Selection:** Professional, Casual, Inspiring
@@ -23,7 +23,7 @@ The **LinkedIn Post Generator** is a modern, full-stack SaaS application designe
 - **Real-time Preview:** See your post before saving
 - **Pre-built Templates:** Quick-start templates for common post types
 
-### 📝 Content Management
+### Content Management
 - **CRUD Operations:** Create, Read, Update, Delete posts with ease
 - **Advanced Filtering & Search:**
   - Search by keywords in content
@@ -32,32 +32,32 @@ The **LinkedIn Post Generator** is a modern, full-stack SaaS application designe
 - **Favorites System:** Mark and organize your best-performing posts
 - **Post Analytics:** Track engagement scores for each post
 
-### 📅 Scheduling & Automation
+### Scheduling & Automation
 - **Post Scheduler:** Schedule posts for optimal publishing times
 - **Background Worker:** Automated APScheduler processes scheduled posts
 - **Retry Mechanism:** Automatic retry for failed post publishing
 - **Status Tracking:** Monitor scheduled, published, and failed posts
 
-### 📊 Analytics Dashboard
+### Analytics Dashboard
 - **Performance Metrics:** View aggregated statistics and trends
 - **Engagement Tracking:** Monitor post performance over time
 - **Data Visualization:** Interactive charts and graphs using Recharts
 
-### 🔐 Security & Authentication
+### Security & Authentication
 - **JWT-Based Authentication:** Secure token-based auth system
 - **Email OTP Verification:** Two-factor signup process with email verification
 - **Password Hashing:** Industry-standard bcrypt password encryption
 - **Protected Routes:** Role-based access control for frontend pages
 - **CORS Configuration:** Secure cross-origin resource sharing
 
-### 👤 User Profile Management
+### User Profile Management
 - **Profile Customization:** Update user information and preferences
 - **Session Management:** Persistent login with refresh tokens
 - **Activity Tracking:** Monitor user actions and history
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Backend (FastAPI)
 | Technology | Purpose | Version |
@@ -106,7 +106,7 @@ The **LinkedIn Post Generator** is a modern, full-stack SaaS application designe
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 LinkedIn-Post-Generator/
@@ -178,7 +178,7 @@ LinkedIn-Post-Generator/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -266,7 +266,7 @@ The application will be available at:
 
 ---
 
-## 🔐 Environment Variables
+## Environment Variables
 
 ### Backend (`backend/.env`)
 
@@ -301,7 +301,7 @@ VITE_API_URL=http://localhost:8000
 
 ---
 
-## 📡 API Documentation
+## API Documentation
 
 The backend provides a RESTful API with the following main endpoints:
 
@@ -341,7 +341,7 @@ The backend provides a RESTful API with the following main endpoints:
 
 ---
 
-## 🏗️ Architecture & Design Patterns
+## Architecture & Design Patterns
 
 ### Backend Architecture
 - **Clean Architecture:** Separation of concerns with distinct modules
@@ -388,50 +388,50 @@ scheduled_posts
 
 ---
 
-## 🎓 Technical Skills Demonstrated
+## Technical Skills Demonstrated
 
 This project showcases proficiency in:
 
 ### Full-Stack Development
-✅ RESTful API design and development  
-✅ Modern frontend frameworks (React 19)  
-✅ Backend frameworks (FastAPI)  
-✅ Database design and management (MongoDB)  
+- RESTful API design and development
+- Modern frontend frameworks (React 19)
+- Backend frameworks (FastAPI)
+- Database design and management (MongoDB)
 
 ### AI/ML Integration
-✅ Large Language Model (LLM) integration  
-✅ Prompt engineering  
-✅ AI API consumption (Groq)  
-✅ Sentiment analysis  
+- Large Language Model (LLM) integration
+- Prompt engineering
+- AI API consumption (Groq)
+- Sentiment analysis
 
 ### Security & Authentication
-✅ JWT token-based authentication  
-✅ Password hashing and encryption  
-✅ Email OTP verification (2FA)  
-✅ CORS configuration  
-✅ Environment variable management  
+- JWT token-based authentication
+- Password hashing and encryption
+- Email OTP verification (2FA)
+- CORS configuration
+- Environment variable management
 
 ### DevOps & Deployment
-✅ Cloud deployment (Render, Vercel)  
-✅ CI/CD best practices  
-✅ Environment configuration  
-✅ Version control (Git)  
+- Cloud deployment (Render, Vercel)
+- CI/CD best practices
+- Environment configuration
+- Version control (Git)
 
 ### Software Engineering Best Practices
-✅ Clean code architecture  
-✅ Modular design patterns  
-✅ Error handling and logging  
-✅ API documentation  
-✅ Code organization and structure  
+- Clean code architecture
+- Modular design patterns
+- Error handling and logging
+- API documentation
+- Code organization and structure
 
 ### Background Processing
-✅ Job scheduling (APScheduler)  
-✅ Asynchronous task handling  
-✅ Retry mechanisms  
+- Job scheduling (APScheduler)
+- Asynchronous task handling
+- Retry mechanisms  
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please follow these steps:
 
@@ -443,13 +443,13 @@ Contributions are welcome! Please follow these steps:
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 🙋‍♂️ Author
+## Author
 
 **Kenguva Manibhaskar**
 
@@ -459,7 +459,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-## 📝 Additional Resources
+## Additional Resources
 
 - [Backend API Documentation](backend/README.md)
 - [Frontend Documentation](frontend/README.md)
@@ -470,10 +470,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-## ⭐ Show Your Support
+## Show Your Support
 
 If you found this project helpful or interesting, please consider giving it a star! It helps others discover this project.
 
 ---
 
-<p align="center">Made with ❤️ by Kenguva Manibhaskar</p>
+<p align="center">Made by Kenguva Manibhaskar</p>

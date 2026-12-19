@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
 import { apiRequest } from "../services/api";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Lock, UserPlus, Sparkles, ArrowRight, ArrowLeft, CheckCircle } from "lucide-react";
@@ -15,7 +14,6 @@ export default function Signup() {
     const [loading, setLoading] = useState(false);
     const [resendCountdown, setResendCountdown] = useState(0);
 
-    const { login } = useAuth();
     const navigate = useNavigate();
     const otpRefs = useRef([]);
 

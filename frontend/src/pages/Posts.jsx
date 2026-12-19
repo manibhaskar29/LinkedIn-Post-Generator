@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { apiRequest } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import Navbar from "../components/Navbar";
@@ -6,7 +6,6 @@ import Loader from "../components/Loader";
 import { motion, AnimatePresence } from "framer-motion";
 import { Edit, Trash2, Copy, X, Star, Search, Filter, Download, Calendar, Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
-import { exportToCSV, exportToPDF } from "../utils/exportUtils";
 
 export default function Posts() {
     const { token } = useAuth();
@@ -29,11 +28,7 @@ export default function Posts() {
 
     const trackedViews = useRef(new Set()); // Track which posts have been viewed
 
-    useEffect(() => {
-        fetchPosts();
-    }, [token, searchTerm, filterTone, filterFavorite, sortBy, sortOrder]);
-
-    async function fetchPosts() {
+    const fetchPosts = useCallback(async () => {
         setLoading(true);
         try {
             // Build query string
@@ -57,7 +52,11 @@ export default function Posts() {
         } finally {
             setLoading(false);
         }
-    }
+    }, [token, searchTerm, filterTone, filterFavorite, sortBy, sortOrder]);
+
+    useEffect(() => {
+        fetchPosts();
+    }, [fetchPosts]);
 
 
     const handleCopy = async (content, postId) => {
@@ -73,12 +72,12 @@ export default function Posts() {
             }
 
             toast.success("Post copied to clipboard!");
-        } catch (err) {
+        } catch {
             toast.error("Failed to copy post");
         }
     };
 
-    const trackView = async (postId) => {
+    const trackView = useCallback(async (postId) => {
         // Only track if not already tracked this session
         if (trackedViews.current.has(postId)) {
             return;
@@ -91,7 +90,7 @@ export default function Posts() {
             // Silent fail - don't show error for analytics tracking
             console.error("Failed to track view:", err);
         }
-    };
+    }, [token]);
 
     // Setup IntersectionObserver for automatic view tracking
     useEffect(() => {
@@ -119,7 +118,7 @@ export default function Posts() {
         return () => {
             postCards.forEach((card) => observer.unobserve(card));
         };
-    }, [posts]); // Re-run when posts change
+    }, [posts, trackView]); // Re-run when posts change
 
     const handleDelete = async (postId) => {
         try {

@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from db.mongodb import database
@@ -11,7 +12,15 @@ from user_profile.routes import router as profile_router
 
 
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    scheduler.add_job(process_scheduled_posts, "interval", minutes=1)
+    scheduler.start()
+    yield
+    scheduler.shutdown()
+
+
+app = FastAPI(lifespan=lifespan)
 
 
 app.add_middleware(
@@ -35,11 +44,6 @@ async def test_db():
         "collections": collections
     }
 
-
-@app.on_event("startup")
-async def start_scheduler():
-    scheduler.add_job(process_scheduled_posts, "interval", minutes=1)
-    scheduler.start()
 
 app.include_router(auth_router)
 app.include_router(ai_router)

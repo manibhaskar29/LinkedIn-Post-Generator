@@ -8,7 +8,7 @@ export function AuthProvider({ children }) {
 
     const login = async (email, password) => {
         const data = await apiRequest(
-            `/auth/login?email=${email}&password=${password}`,
+            `/auth/login?email=${encodeURIComponent(email.trim())}&password=${encodeURIComponent(password)}`,
             "POST"
         );
 
@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
 
     const signup = async (email, password) => {
         await apiRequest(
-            `/auth/signup?email=${email}&password=${password}`,
+            `/auth/signup?email=${encodeURIComponent(email.trim())}&password=${encodeURIComponent(password)}`,
             "POST"
         );
     };
@@ -35,6 +35,7 @@ export function AuthProvider({ children }) {
     )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
     const context = useContext(AuthContext);
     if (!context) {

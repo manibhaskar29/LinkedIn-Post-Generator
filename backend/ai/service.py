@@ -6,7 +6,13 @@ from ai.prompts import build_prompt
 load_dotenv()
 
 # Initialize Groq client
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+api_key = os.getenv("GROQ_API_KEY")
+if api_key:
+    client = Groq(api_key=api_key)
+else:
+    client = None
+    print("WARNING: GROQ_API_KEY environment variable is not set. AI generation features will be disabled.")
+
 
 # Model configuration
 GROQ_MODEL = "llama-3.3-70b-versatile"  # Updated to current model
@@ -39,6 +45,9 @@ async def generate_linkedin_post(
         # Build prompts using existing prompt templates
         system_prompt, user_prompt = build_prompt(topic, tone, hook, cta)
         
+        if not client:
+            raise ValueError("GROQ_API_KEY environment variable is not set. Please set it in your .env file to generate posts.")
+
         # Make synchronous call to Groq API
         # Note: Groq SDK doesn't have async support yet, but it's fast enough
         response = client.chat.completions.create(
@@ -71,6 +80,8 @@ def test_groq_connection():
     Returns True if connection is successful, False otherwise.
     """
     try:
+        if not client:
+            raise ValueError("GROQ_API_KEY environment variable is not set.")
         response = client.chat.completions.create(
             model=GROQ_MODEL,
             messages=[

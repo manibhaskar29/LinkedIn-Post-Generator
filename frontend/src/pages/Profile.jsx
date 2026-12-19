@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { apiRequest } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import Navbar from "../components/Navbar";
@@ -24,30 +24,30 @@ export default function Profile() {
     });
     const [activeTab, setActiveTab] = useState("profile");
 
-    useEffect(() => {
-        fetchProfile();
-        fetchPreferences();
-    }, [token]);
-
-    async function fetchProfile() {
+    const fetchProfile = useCallback(async () => {
         try {
             const data = await apiRequest("/profile", "GET", null, token);
             setProfile(data);
-        } catch (err) {
+        } catch {
             toast.error("Failed to load profile");
         } finally {
             setLoading(false);
         }
-    }
+    }, [token]);
 
-    async function fetchPreferences() {
+    const fetchPreferences = useCallback(async () => {
         try {
             const data = await apiRequest("/profile/preferences", "GET", null, token);
             setPreferences(data);
-        } catch (err) {
+        } catch {
             console.error("Failed to load preferences");
         }
-    }
+    }, [token]);
+
+    useEffect(() => {
+        fetchProfile();
+        fetchPreferences();
+    }, [fetchProfile, fetchPreferences]);
 
     const handleProfileUpdate = async (e) => {
         e.preventDefault();
@@ -82,7 +82,7 @@ export default function Profile() {
         try {
             await apiRequest("/profile/preferences", "PUT", preferences, token);
             toast.success("Preferences updated successfully!");
-        } catch (err) {
+        } catch {
             toast.error("Failed to update preferences");
         }
     };
